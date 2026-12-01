@@ -105,7 +105,7 @@ namespace Billing_System
             try
             {
                 SqlConnection conn = new SqlConnection(Program.connString);
-                string query = "SELECT name, category, price FROM tbl_products WHERE product_id = @id";
+                string query = "SELECT name, category, price, quantity FROM tbl_products WHERE product_id = @id";
                 SqlCommand cmd = new SqlCommand(query, conn);
                 cmd.Parameters.AddWithValue("@id", idtxt.Text.Trim());
 
@@ -117,6 +117,8 @@ namespace Billing_System
                     pnametxt.Text = dr["name"].ToString();
                     catetxt.Text = dr["category"].ToString();
                     pricetxt.Text = dr["price"].ToString();
+                    stocktxt.Text = dr["quantity"].ToString();
+
                 }
                 else
                 {
@@ -411,6 +413,7 @@ namespace Billing_System
             catetxt.Clear();
             pricetxt.Clear();
             quantxt.Clear();
+            stocktxt.Clear();
         }
 
         // پاککردنەوەی تەواوی فۆڕمەکە دوای سەیڤکردن
@@ -432,6 +435,21 @@ namespace Billing_System
             txtReturn.Clear();
 
             dgvProducts.Rows.Clear();
+        }
+
+        private void label9_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pricetxt_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void stocktxt_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

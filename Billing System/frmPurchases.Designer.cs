@@ -63,6 +63,8 @@ namespace Billing_System
             txtDiscount = new TextBox();
             txtSubTotal = new TextBox();
             button3 = new Button();
+            stocktxt = new TextBox();
+            label18 = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvProducts).BeginInit();
             SuspendLayout();
             // 
@@ -173,16 +175,17 @@ namespace Billing_System
             // label9
             // 
             label9.AutoSize = true;
-            label9.Location = new Point(398, 185);
+            label9.Location = new Point(342, 184);
             label9.Name = "label9";
             label9.Size = new Size(69, 20);
             label9.TabIndex = 12;
             label9.Text = "Category";
+            label9.Click += label9_Click;
             // 
             // label10
             // 
             label10.AutoSize = true;
-            label10.Location = new Point(660, 185);
+            label10.Location = new Point(540, 189);
             label10.Name = "label10";
             label10.Size = new Size(41, 20);
             label10.TabIndex = 13;
@@ -191,7 +194,7 @@ namespace Billing_System
             // label11
             // 
             label11.AutoSize = true;
-            label11.Location = new Point(838, 186);
+            label11.Location = new Point(862, 189);
             label11.Name = "label11";
             label11.Size = new Size(65, 20);
             label11.TabIndex = 14;
@@ -219,25 +222,26 @@ namespace Billing_System
             // 
             // quantxt
             // 
-            quantxt.Location = new Point(909, 183);
+            quantxt.Location = new Point(933, 183);
             quantxt.Name = "quantxt";
-            quantxt.Size = new Size(108, 27);
+            quantxt.Size = new Size(84, 27);
             quantxt.TabIndex = 17;
             // 
             // pricetxt
             // 
-            pricetxt.Location = new Point(707, 183);
+            pricetxt.Location = new Point(587, 186);
             pricetxt.Name = "pricetxt";
             pricetxt.ReadOnly = true;
-            pricetxt.Size = new Size(130, 27);
+            pricetxt.Size = new Size(96, 27);
             pricetxt.TabIndex = 18;
+            pricetxt.TextChanged += pricetxt_TextChanged;
             // 
             // catetxt
             // 
-            catetxt.Location = new Point(473, 182);
+            catetxt.Location = new Point(417, 183);
             catetxt.Name = "catetxt";
             catetxt.ReadOnly = true;
-            catetxt.Size = new Size(181, 27);
+            catetxt.Size = new Size(117, 27);
             catetxt.TabIndex = 19;
             // 
             // pnametxt
@@ -245,7 +249,7 @@ namespace Billing_System
             pnametxt.Location = new Point(202, 178);
             pnametxt.Name = "pnametxt";
             pnametxt.ReadOnly = true;
-            pnametxt.Size = new Size(175, 27);
+            pnametxt.Size = new Size(125, 27);
             pnametxt.TabIndex = 20;
             // 
             // idtxt
@@ -371,11 +375,31 @@ namespace Billing_System
             button3.UseVisualStyleBackColor = true;
             button3.Click += button3_Click;
             // 
+            // stocktxt
+            // 
+            stocktxt.Location = new Point(760, 186);
+            stocktxt.Name = "stocktxt";
+            stocktxt.ReadOnly = true;
+            stocktxt.Size = new Size(96, 27);
+            stocktxt.TabIndex = 36;
+            stocktxt.TextChanged += stocktxt_TextChanged;
+            // 
+            // label18
+            // 
+            label18.AutoSize = true;
+            label18.Location = new Point(693, 193);
+            label18.Name = "label18";
+            label18.Size = new Size(45, 20);
+            label18.TabIndex = 37;
+            label18.Text = "Stock";
+            // 
             // frmPurchases
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1134, 614);
+            Controls.Add(label18);
+            Controls.Add(stocktxt);
             Controls.Add(button3);
             Controls.Add(txtSubTotal);
             Controls.Add(txtDiscount);
@@ -457,5 +481,7 @@ namespace Billing_System
         private TextBox txtDiscount;
         private TextBox txtSubTotal;
         private Button button3;
+        private TextBox stocktxt;
+        private Label label18;
     }
 }
