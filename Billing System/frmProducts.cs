@@ -85,17 +85,24 @@ namespace Billing_System
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            if (txtName.Text == "" || cmbCategory.Text == "" || pricetxt.Text == "" || txtQuantity.Text == "")
+            if (txtName.Text == "" || cmbCategory.Text == "" || pricetxt.Text == "" || txtCostPrice.Text == "" || txtQuantity.Text == "")
             {
-                MessageBox.Show("Please enter Name, Category, Price, and Quantity!");
+                MessageBox.Show("Please enter Name, Category, Price, Cost Price, and Quantity!");
+                return;
+            }
+
+            if (!decimal.TryParse(pricetxt.Text.Trim(), out decimal price) ||
+                !decimal.TryParse(txtCostPrice.Text.Trim(), out decimal costPrice))
+            {
+                MessageBox.Show("Please enter valid numbers for Price and Cost Price!");
                 return;
             }
 
             try
             {
                 SqlConnection conn = new SqlConnection(Program.connString);
-                string query = "INSERT INTO tbl_products (name, category,price, description, quantity, added_date, added_by) " +
-                               "VALUES (@name, @category,@price, @description, @quantity, @added_date, @added_by)";
+                string query = "INSERT INTO tbl_products (name, category, price, cost_price, description, quantity, added_date, added_by) " +
+                               "VALUES (@name, @category, @price, @cost_price, @description, @quantity, @added_date, @added_by)";
 
                 SqlCommand cmd = new SqlCommand(query, conn);
                 cmd.Parameters.AddWithValue("@name", txtName.Text.Trim());
@@ -104,7 +111,8 @@ namespace Billing_System
                 cmd.Parameters.AddWithValue("@quantity", txtQuantity.Text.Trim());
                 cmd.Parameters.AddWithValue("@added_date", txtAddedDate.Text);
                 cmd.Parameters.AddWithValue("@added_by", txtAddedBy.Text.Trim());
-                cmd.Parameters.AddWithValue("@price", Convert.ToDecimal(pricetxt.Text.Trim()));
+                cmd.Parameters.AddWithValue("@price", price);
+                cmd.Parameters.AddWithValue("@cost_price", costPrice);
 
                 conn.Open();
                 cmd.ExecuteNonQuery();
@@ -128,17 +136,25 @@ namespace Billing_System
                 return;
             }
 
+            if (!decimal.TryParse(pricetxt.Text.Trim(), out decimal price) ||
+                !decimal.TryParse(txtCostPrice.Text.Trim(), out decimal costPrice))
+            {
+                MessageBox.Show("Please enter valid numbers for Price and Cost Price!");
+                return;
+            }
+
             try
             {
                 SqlConnection conn = new SqlConnection(Program.connString);
                 string query = "UPDATE tbl_products SET name=@name, category=@category, description=@description, " +
-                               "quantity=@quantity, price=@price, added_date=@added_date, added_by=@added_by WHERE product_id=@id";
+                               "quantity=@quantity, price=@price, cost_price=@cost_price, added_date=@added_date, added_by=@added_by WHERE product_id=@id";
 
                 SqlCommand cmd = new SqlCommand(query, conn);
                 cmd.Parameters.AddWithValue("@id", txtId.Text);
                 cmd.Parameters.AddWithValue("@name", txtName.Text.Trim());
                 cmd.Parameters.AddWithValue("@category", cmbCategory.Text);
-                cmd.Parameters.AddWithValue("@price", Convert.ToDecimal(pricetxt.Text.Trim()));
+                cmd.Parameters.AddWithValue("@price", price);
+                cmd.Parameters.AddWithValue("@cost_price", costPrice);
                 cmd.Parameters.AddWithValue("@description", txtDescription.Text.Trim());
                 cmd.Parameters.AddWithValue("@quantity", txtQuantity.Text.Trim());
                 cmd.Parameters.AddWithValue("@added_date", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
@@ -200,8 +216,9 @@ namespace Billing_System
             pricetxt.Text = row.Cells[3].Value.ToString();
             txtDescription.Text = row.Cells[4].Value.ToString();
             txtQuantity.Text = row.Cells[5].Value.ToString();
-            txtAddedDate.Text = row.Cells[6].Value.ToString();
-            txtAddedBy.Text = row.Cells[7].Value.ToString();
+            txtAddedDate.Text = row.Cells[6].Value?.ToString() ?? "";
+            txtAddedBy.Text = row.Cells[7].Value?.ToString() ?? "";
+            txtCostPrice.Text = row.Cells["cost_price"].Value?.ToString() ?? "";
         }
 
         private void btnSearch_Click(object sender, EventArgs e)
@@ -237,6 +254,8 @@ namespace Billing_System
             txtId.Clear();
             txtName.Clear();
             if (cmbCategory.Items.Count > 0) cmbCategory.SelectedIndex = 0;
+            pricetxt.Clear();
+            txtCostPrice.Clear();
             txtDescription.Clear();
             txtQuantity.Clear();
             txtAddedDate.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");

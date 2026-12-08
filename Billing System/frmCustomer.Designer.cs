@@ -175,6 +175,7 @@
             searchbtn.TabIndex = 14;
             searchbtn.Text = "Search";
             searchbtn.UseVisualStyleBackColor = true;
+            searchbtn.Click += searchbtn_Click_1;
             // 
             // addbtn
             // 

@@ -68,5 +68,11 @@ namespace Billing_System
             frmPurchases ps = new frmPurchases();
             ps.Show();
         }
+
+        private void inventoryToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmInventory frm = new frmInventory();
+            frm.Show();
+        }
     }
 }

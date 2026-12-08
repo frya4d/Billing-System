@@ -7,7 +7,6 @@ namespace Billing_System
 {
     public partial class frmPurchases : Form
     {
-        // بۆ هەڵگرتنی ئایدی ئەو کڕیارەی کە سێرچمان کردووە
         private int selectedCustomerId = 0;
 
         public frmPurchases()
@@ -17,7 +16,6 @@ namespace Billing_System
 
         private void frmPurchases_Load(object sender, EventArgs e)
         {
-            // دروستکردنی ستوونەکانی خشتەی کاڵاکان
             if (dgvProducts.Columns.Count == 0)
             {
                 dgvProducts.Columns.Add("ProductID", "Product ID");
@@ -41,9 +39,6 @@ namespace Billing_System
             txtReturn.ReadOnly = true;
         }
 
-        // ==============================================================
-        // دوگمەی سێرچکردنی کڕیار بەپێی ژمارەی مۆبایل (Search Customer)
-        // ==============================================================
         private void button1_Click(object sender, EventArgs e)
         {
             string phone = searchtxt.Text.Trim();
@@ -89,9 +84,6 @@ namespace Billing_System
             }
         }
 
-        // ==============================================================
-        // کاتێک ئایدی بەرهەم دەنووسرێت، زانیارییەکان لە داتابەیس دەهێنێت
-        // ==============================================================
         private void idtxt_TextChanged(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(idtxt.Text))
@@ -118,7 +110,6 @@ namespace Billing_System
                     catetxt.Text = dr["category"].ToString();
                     pricetxt.Text = dr["price"].ToString();
                     stocktxt.Text = dr["quantity"].ToString();
-
                 }
                 else
                 {
@@ -132,16 +123,11 @@ namespace Billing_System
             }
             catch
             {
-                // ئەگەر نووسینەکە لە ژمارە نەچوو، هیچ ناکات
             }
         }
 
-        // ==============================================================
-        // دوگمەی زیادکردنی بەرهەم بۆ ناو خشتەکە (Add Product to Grid)
-        // ==============================================================
         private void button2_Click(object sender, EventArgs e)
         {
-            // پشکنینی ئەوەی کە ئایدی و بڕ پڕکراونەتەوە و دروستن
             if (!int.TryParse(idtxt.Text.Trim(), out int productId) ||
                 !int.TryParse(quantxt.Text.Trim(), out int quantity) ||
                 quantity <= 0)
@@ -176,14 +162,12 @@ namespace Billing_System
                 dr.Close();
                 conn.Close();
 
-                // پشکنینی بڕی بەردەست لە مەخزەن
                 if (quantity > stock)
                 {
                     MessageBox.Show("Not Enough Stock!");
                     return;
                 }
 
-                // ئەگەر کاڵاکە پێشتر لەناو خشتەکەدا هەبێت، بڕەکەی زیاد بکە
                 foreach (DataGridViewRow row in dgvProducts.Rows)
                 {
                     if (row.IsNewRow) continue;
@@ -207,7 +191,6 @@ namespace Billing_System
                     }
                 }
 
-                // ئەگەر نوێ بوو، زیادی بکە بۆ خشتەکە
                 decimal total = price * quantity;
                 dgvProducts.Rows.Add(productId, name, category, price, quantity, total);
 
@@ -220,9 +203,6 @@ namespace Billing_System
             }
         }
 
-        // ==============================================================
-        // سڕینەوەی بەرهەم لە خشتەکە بە دوگمەی Delete
-        // ==============================================================
         private void dgvProducts_KeyDown(object? sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Delete && dgvProducts.SelectedRows.Count > 0)
@@ -238,9 +218,6 @@ namespace Billing_System
             }
         }
 
-        // ==============================================================
-        // ژماردنی کۆی گشتی و داشکاندن و پارەی گەڕاوە (Calculate Total)
-        // ==============================================================
         private void CalculateTotal()
         {
             decimal subTotal = 0;
@@ -279,26 +256,20 @@ namespace Billing_System
             CalculateTotal();
         }
 
-        // ==============================================================
-        // دوگمەی سەیڤکردنی پسووڵە/فرۆشتن (Save Transaction)
-        // ==============================================================
         private void button3_Click(object sender, EventArgs e)
         {
-            // ١. پشکنینی ئەوەی کڕیار دیاریکراوە
             if (selectedCustomerId <= 0)
             {
                 MessageBox.Show("Please search and select a customer.");
                 return;
             }
 
-            // ٢. پشکنینی ئەوەی کاڵا لە خشتەکەدا هەیە
             if (dgvProducts.Rows.Count == 0)
             {
                 MessageBox.Show("Please add products first.");
                 return;
             }
 
-            // ٣. پشکنینی پارەی دراو
             if (!decimal.TryParse(txtPaid.Text, out decimal paid))
             {
                 MessageBox.Show("Enter a valid Paid Amount.");
@@ -331,17 +302,14 @@ namespace Billing_System
                 return;
             }
 
-            // ٤. دەستپێکردنی سەیڤکردن لە داتابەیس بە Transaction
             SqlConnection conn = new SqlConnection(Program.connString);
             conn.Open();
             SqlTransaction trans = conn.BeginTransaction();
 
             try
             {
-                // ئەوەی کێ بەکارهێنەرە تۆمارکراوە
                 int addedBy = frmDashboard.LoggedInUserId;
 
-                // أ- سەیڤکردنی زانیارییە سەرەکییەکانی پسووڵە
                 string transQuery = "INSERT INTO [Transaction] (CustomerID, SubTotal, DiscountPercent, Total, PaidAmount, ReturnAmount, AddedDate, AddedBy) " +
                                     "VALUES (@cid, @subtotal, @discount, @total, @paid, @return, @date, @addedBy); " +
                                     "SELECT SCOPE_IDENTITY();";
@@ -358,7 +326,6 @@ namespace Billing_System
 
                 int transactionId = Convert.ToInt32(cmd.ExecuteScalar());
 
-                // ب- سەیڤکردنی وردەکاری هەر کاڵایەک و کەمکردنەوەی لە مەخزەن
                 foreach (DataGridViewRow row in dgvProducts.Rows)
                 {
                     if (row.IsNewRow) continue;
@@ -368,14 +335,12 @@ namespace Billing_System
                     decimal price = Convert.ToDecimal(row.Cells["Price"].Value);
                     decimal productTotal = Convert.ToDecimal(row.Cells["Total"].Value);
 
-                    // کەمکردنەوەی لە مەخزەن (Update Stock)
                     string stockQuery = "UPDATE tbl_products SET quantity = CAST(quantity AS INT) - @qty WHERE product_id = @pid";
                     SqlCommand stockCmd = new SqlCommand(stockQuery, conn, trans);
                     stockCmd.Parameters.AddWithValue("@qty", quantity);
                     stockCmd.Parameters.AddWithValue("@pid", productId);
                     stockCmd.ExecuteNonQuery();
 
-                    // زیادکردنی وردەکاری بۆ خشتەی TransactionDetails
                     string detailQuery = "INSERT INTO TransactionDetails (TransactionID, ProductID, Price, Quantity, Total) " +
                                          "VALUES (@tid, @pid, @price, @qty, @total)";
                     SqlCommand detailCmd = new SqlCommand(detailQuery, conn, trans);
@@ -387,7 +352,6 @@ namespace Billing_System
                     detailCmd.ExecuteNonQuery();
                 }
 
-                // سەیڤکردنی هەموو گۆڕانکارییەکان
                 trans.Commit();
 
                 MessageBox.Show("Transaction Saved Successfully!\nTransaction ID: " + transactionId);
@@ -395,7 +359,6 @@ namespace Billing_System
             }
             catch (Exception ex)
             {
-                // ئەگەر هەڵەیەک ڕوویدا هەمووی هەڵدەوەشێنێتەوە
                 trans.Rollback();
                 MessageBox.Show("Error: " + ex.Message);
             }
@@ -405,7 +368,6 @@ namespace Billing_System
             }
         }
 
-        // پاککردنەوەی خانەکانی کاڵا
         private void ClearProductFields()
         {
             idtxt.Clear();
@@ -416,7 +378,6 @@ namespace Billing_System
             stocktxt.Clear();
         }
 
-        // پاککردنەوەی تەواوی فۆڕمەکە دوای سەیڤکردن
         private void ClearForm()
         {
             selectedCustomerId = 0;

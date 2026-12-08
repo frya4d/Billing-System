@@ -186,11 +186,6 @@ namespace Billing_System
             throw new NotImplementedException();
         }
 
-        private void inventoryToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            throw new NotImplementedException();
-        }
-
         #endregion
 
         private MenuStrip menuStrip1;

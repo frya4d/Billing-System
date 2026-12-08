@@ -4,7 +4,6 @@ namespace Billing_System
     {
         public static string connString = @"Data Source=Fryad;Initial Catalog=BillingSystemDB;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;";
 
-        // Password
         public static bool IsValidPassword(string password)
         {
             if (password == null || password.Length < 8)
@@ -27,7 +26,6 @@ namespace Billing_System
             return letter && number && symbol;
         }
 
-        // Name
         public static bool IsValidName(string name)
         {
             if (string.IsNullOrWhiteSpace(name))
@@ -42,7 +40,6 @@ namespace Billing_System
             return true;
         }
 
-        // Email
         public static bool IsValidEmail(string email)
         {
             if (string.IsNullOrWhiteSpace(email))
@@ -54,7 +51,6 @@ namespace Billing_System
             return true;
         }
 
-        // Phone
         public static bool IsValidPhone(string phone)
         {
             if (phone == null || phone.Length != 11)

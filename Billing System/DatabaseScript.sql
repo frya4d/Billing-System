@@ -38,7 +38,8 @@ CREATE TABLE tbl_products (
     description NVARCHAR(250),
     quantity NVARCHAR(50),
     added_date NVARCHAR(50),
-    added_by NVARCHAR(50)
+    added_by NVARCHAR(50),
+    cost_price DECIMAL(10, 2) NOT NULL DEFAULT 0
 );
 GO
 

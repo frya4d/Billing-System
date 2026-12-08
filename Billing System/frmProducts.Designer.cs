@@ -39,6 +39,8 @@ namespace Billing_System
             btnDelete = new Button();
             pricetxt = new TextBox();
             label1 = new Label();
+            lblCostPrice = new Label();
+            txtCostPrice = new TextBox();
             ((System.ComponentModel.ISupportInitialize)dgvProducts).BeginInit();
             SuspendLayout();
             // 
@@ -104,7 +106,7 @@ namespace Billing_System
             // 
             lblDescription.AutoSize = true;
             lblDescription.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            lblDescription.Location = new Point(25, 210);
+            lblDescription.Location = new Point(25, 245);
             lblDescription.Name = "lblDescription";
             lblDescription.Size = new Size(98, 21);
             lblDescription.TabIndex = 6;
@@ -113,7 +115,7 @@ namespace Billing_System
             // txtDescription
             // 
             txtDescription.Font = new Font("Segoe UI", 9.5F);
-            txtDescription.Location = new Point(130, 193);
+            txtDescription.Location = new Point(130, 228);
             txtDescription.Multiline = true;
             txtDescription.Name = "txtDescription";
             txtDescription.Size = new Size(185, 75);
@@ -123,7 +125,7 @@ namespace Billing_System
             // 
             lblQuantity.AutoSize = true;
             lblQuantity.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            lblQuantity.Location = new Point(25, 274);
+            lblQuantity.Location = new Point(25, 318);
             lblQuantity.Name = "lblQuantity";
             lblQuantity.Size = new Size(77, 21);
             lblQuantity.TabIndex = 8;
@@ -132,7 +134,7 @@ namespace Billing_System
             // txtQuantity
             // 
             txtQuantity.Font = new Font("Segoe UI", 9.5F);
-            txtQuantity.Location = new Point(130, 285);
+            txtQuantity.Location = new Point(130, 315);
             txtQuantity.Name = "txtQuantity";
             txtQuantity.Size = new Size(185, 29);
             txtQuantity.TabIndex = 9;
@@ -141,7 +143,7 @@ namespace Billing_System
             // 
             lblAddedDate.AutoSize = true;
             lblAddedDate.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            lblAddedDate.Location = new Point(25, 323);
+            lblAddedDate.Location = new Point(25, 358);
             lblAddedDate.Name = "lblAddedDate";
             lblAddedDate.Size = new Size(100, 21);
             lblAddedDate.TabIndex = 10;
@@ -150,7 +152,7 @@ namespace Billing_System
             // txtAddedDate
             // 
             txtAddedDate.Font = new Font("Segoe UI", 9.5F);
-            txtAddedDate.Location = new Point(130, 320);
+            txtAddedDate.Location = new Point(130, 355);
             txtAddedDate.Name = "txtAddedDate";
             txtAddedDate.ReadOnly = true;
             txtAddedDate.Size = new Size(185, 29);
@@ -160,7 +162,7 @@ namespace Billing_System
             // 
             lblAddedBy.AutoSize = true;
             lblAddedBy.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            lblAddedBy.Location = new Point(22, 358);
+            lblAddedBy.Location = new Point(22, 398);
             lblAddedBy.Name = "lblAddedBy";
             lblAddedBy.Size = new Size(83, 21);
             lblAddedBy.TabIndex = 12;
@@ -169,7 +171,7 @@ namespace Billing_System
             // txtAddedBy
             // 
             txtAddedBy.Font = new Font("Segoe UI", 9.5F);
-            txtAddedBy.Location = new Point(130, 355);
+            txtAddedBy.Location = new Point(130, 395);
             txtAddedBy.Name = "txtAddedBy";
             txtAddedBy.Size = new Size(185, 29);
             txtAddedBy.TabIndex = 13;
@@ -208,7 +210,7 @@ namespace Billing_System
             dgvProducts.RowHeadersVisible = false;
             dgvProducts.RowHeadersWidth = 51;
             dgvProducts.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvProducts.Size = new Size(455, 274);
+            dgvProducts.Size = new Size(455, 310);
             dgvProducts.TabIndex = 16;
             dgvProducts.CellClick += dgvProducts_CellClick;
             dgvProducts.CellContentClick += dgvProducts_CellContentClick;
@@ -216,7 +218,7 @@ namespace Billing_System
             // btnAdd
             // 
             btnAdd.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            btnAdd.Location = new Point(410, 355);
+            btnAdd.Location = new Point(410, 390);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(95, 38);
             btnAdd.TabIndex = 17;
@@ -227,7 +229,7 @@ namespace Billing_System
             // btnUpdate
             // 
             btnUpdate.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            btnUpdate.Location = new Point(520, 355);
+            btnUpdate.Location = new Point(520, 390);
             btnUpdate.Name = "btnUpdate";
             btnUpdate.Size = new Size(95, 38);
             btnUpdate.TabIndex = 18;
@@ -238,7 +240,7 @@ namespace Billing_System
             // btnDelete
             // 
             btnDelete.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            btnDelete.Location = new Point(630, 355);
+            btnDelete.Location = new Point(630, 390);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(95, 38);
             btnDelete.TabIndex = 19;
@@ -265,11 +267,31 @@ namespace Billing_System
             label1.TabIndex = 21;
             label1.Text = "Price";
             // 
+            // lblCostPrice
+            // 
+            lblCostPrice.AutoSize = true;
+            lblCostPrice.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblCostPrice.Location = new Point(25, 189);
+            lblCostPrice.Name = "lblCostPrice";
+            lblCostPrice.Size = new Size(85, 21);
+            lblCostPrice.TabIndex = 22;
+            lblCostPrice.Text = "Cost Price";
+            // 
+            // txtCostPrice
+            // 
+            txtCostPrice.Font = new Font("Segoe UI", 9.5F);
+            txtCostPrice.Location = new Point(130, 186);
+            txtCostPrice.Name = "txtCostPrice";
+            txtCostPrice.Size = new Size(185, 29);
+            txtCostPrice.TabIndex = 23;
+            // 
             // frmProducts
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(830, 415);
+            ClientSize = new Size(830, 448);
+            Controls.Add(txtCostPrice);
+            Controls.Add(lblCostPrice);
             Controls.Add(label1);
             Controls.Add(pricetxt);
             Controls.Add(btnDelete);
@@ -328,5 +350,7 @@ namespace Billing_System
         private Button btnDelete;
         private TextBox pricetxt;
         private Label label1;
+        private Label lblCostPrice;
+        private TextBox txtCostPrice;
     }
 }

@@ -135,6 +135,8 @@ namespace Billing_System
                 MessageBox.Show("Invalid Name");
                 return;
             }
+            
+            
 
             if (!IsValidEmail(emailtxt.Text))
             {
@@ -232,6 +234,11 @@ namespace Billing_System
         }
 
         private void searchbtn_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void searchbtn_Click_1(object sender, EventArgs e)
         {
 
         }
