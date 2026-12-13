@@ -25,12 +25,12 @@ namespace Billing_System
             inventoryToolStripMenuItem = new ToolStripMenuItem();
             transactionToolStripMenuItem = new ToolStripMenuItem();
             customerToolStripMenuItem = new ToolStripMenuItem();
+            purchasesAndSalesToolStripMenuItem = new ToolStripMenuItem();
             lblUser = new Label();
             panelFooter = new Panel();
             lblFooter = new Label();
             panelContainer = new Panel();
             lblBillingSystem = new Label();
-            purchasesAndSalesToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             panelFooter.SuspendLayout();
             panelContainer.SuspendLayout();
@@ -78,6 +78,7 @@ namespace Billing_System
             // 
             // transactionToolStripMenuItem
             // 
+            transactionToolStripMenuItem.Enabled = false;
             transactionToolStripMenuItem.Name = "transactionToolStripMenuItem";
             transactionToolStripMenuItem.Size = new Size(98, 24);
             transactionToolStripMenuItem.Text = "Transaction";
@@ -89,6 +90,13 @@ namespace Billing_System
             customerToolStripMenuItem.Size = new Size(86, 24);
             customerToolStripMenuItem.Text = "Customer";
             customerToolStripMenuItem.Click += customerToolStripMenuItem_Click;
+            // 
+            // purchasesAndSalesToolStripMenuItem
+            // 
+            purchasesAndSalesToolStripMenuItem.Name = "purchasesAndSalesToolStripMenuItem";
+            purchasesAndSalesToolStripMenuItem.Size = new Size(148, 24);
+            purchasesAndSalesToolStripMenuItem.Text = "PurchasesAndSales";
+            purchasesAndSalesToolStripMenuItem.Click += purchasesAndSalesToolStripMenuItem_Click_1;
             // 
             // lblUser
             // 
@@ -148,13 +156,6 @@ namespace Billing_System
             lblBillingSystem.Size = new Size(336, 62);
             lblBillingSystem.TabIndex = 0;
             lblBillingSystem.Text = "Billing System";
-            // 
-            // purchasesAndSalesToolStripMenuItem
-            // 
-            purchasesAndSalesToolStripMenuItem.Name = "purchasesAndSalesToolStripMenuItem";
-            purchasesAndSalesToolStripMenuItem.Size = new Size(148, 24);
-            purchasesAndSalesToolStripMenuItem.Text = "PurchasesAndSales";
-            purchasesAndSalesToolStripMenuItem.Click += purchasesAndSalesToolStripMenuItem_Click_1;
             // 
             // frmDashboard
             // 

@@ -5,44 +5,35 @@ namespace Billing_System
 {
     public partial class frmReports : Form
     {
-        public frmReports()
+        private readonly string searchedCategory;
+
+        public frmReports(string searchedCategory = "")
         {
             InitializeComponent();
+            this.searchedCategory = searchedCategory;
         }
 
-        private void btnDailySales_Click(object sender, EventArgs e)
+        private void btnSearchedReport_Click(object sender, EventArgs e)
         {
-            frmReportView frm = new frmReportView("Daily");
+            if (string.IsNullOrWhiteSpace(searchedCategory))
+            {
+                MessageBox.Show("Please search a category in Inventory first!");
+                return;
+            }
+
+            frmReportView frm = new frmReportView("Searched", searchedCategory);
             frm.Show();
         }
 
-        private void btnMonthlySales_Click(object sender, EventArgs e)
+        private void btnSoldProducts_Click(object sender, EventArgs e)
         {
-            frmReportView frm = new frmReportView("Monthly");
+            frmReportView frm = new frmReportView("SoldProducts");
             frm.Show();
         }
 
-        private void btnCustomerWise_Click(object sender, EventArgs e)
+        private void btnRemainingStock_Click(object sender, EventArgs e)
         {
-            frmReportView frm = new frmReportView("CustomerWise");
-            frm.Show();
-        }
-
-        private void btnProductWise_Click(object sender, EventArgs e)
-        {
-            frmReportView frm = new frmReportView("ProductWise");
-            frm.Show();
-        }
-
-        private void btnOutOfStock_Click(object sender, EventArgs e)
-        {
-            frmReportView frm = new frmReportView("OutOfStock");
-            frm.Show();
-        }
-
-        private void btnAllCustomers_Click(object sender, EventArgs e)
-        {
-            frmReportView frm = new frmReportView("AllCustomers");
+            frmReportView frm = new frmReportView("RemainingStock");
             frm.Show();
         }
 

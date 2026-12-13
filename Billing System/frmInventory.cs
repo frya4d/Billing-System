@@ -7,6 +7,8 @@ namespace Billing_System
 {
     public partial class frmInventory : Form
     {
+        private string searchedCategory = "";
+
         public frmInventory()
         {
             InitializeComponent();
@@ -76,6 +78,8 @@ namespace Billing_System
 
         private void LoadInventory(string categoryTitle = "")
         {
+            searchedCategory = categoryTitle;
+
             try
             {
                 dataGridView1.Rows.Clear();
@@ -175,7 +179,7 @@ namespace Billing_System
 
         private void button2_Click(object sender, EventArgs e)
         {
-            frmReports frm = new frmReports();
+            frmReports frm = new frmReports(searchedCategory);
             frm.Show();
         }
 
