@@ -40,7 +40,7 @@ namespace Billing_System
             // 
             menuStrip1.BackColor = Color.White;
             menuStrip1.ImageScalingSize = new Size(20, 20);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { usersToolStripMenuItem, categoryToolStripMenuItem, productsToolStripMenuItem, inventoryToolStripMenuItem, transactionToolStripMenuItem, customerToolStripMenuItem, purchasesAndSalesToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { usersToolStripMenuItem, categoryToolStripMenuItem, productsToolStripMenuItem, inventoryToolStripMenuItem, customerToolStripMenuItem, purchasesAndSalesToolStripMenuItem, transactionToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Padding = new Padding(7, 3, 0, 3);
@@ -78,10 +78,9 @@ namespace Billing_System
             // 
             // transactionToolStripMenuItem
             // 
-            transactionToolStripMenuItem.Enabled = false;
             transactionToolStripMenuItem.Name = "transactionToolStripMenuItem";
-            transactionToolStripMenuItem.Size = new Size(98, 24);
-            transactionToolStripMenuItem.Text = "Transaction";
+            transactionToolStripMenuItem.Size = new Size(68, 24);
+            transactionToolStripMenuItem.Text = "Report";
             transactionToolStripMenuItem.Click += transactionToolStripMenuItem_Click;
             // 
             // customerToolStripMenuItem

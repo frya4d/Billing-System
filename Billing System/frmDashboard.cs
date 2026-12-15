@@ -60,7 +60,8 @@ namespace Billing_System
 
         private void transactionToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            ReportForm fr = new ReportForm();
+            fr.Show();
         }
 
         private void purchasesAndSalesToolStripMenuItem_Click_1(object sender, EventArgs e)
@@ -76,3 +77,5 @@ namespace Billing_System
         }
     }
 }
+
+
